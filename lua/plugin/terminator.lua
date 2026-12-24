@@ -1,6 +1,6 @@
 -- terminator — paint the day/night boundary as a polyline overlay,
 -- with a `☀` marker at the subsolar point (noon) and a `☾` at the
--- antipode (midnight). Updated every frame from the system clock,
+-- antipode (midnight). It follows the world's clock, `ttymap.clock()`,
 -- so the line drifts westward at ~15°/hour as Earth rotates.
 --
 -- Activation: `:` palette → "Toggle terminator". Off by default so
@@ -41,12 +41,14 @@ local function subsolar_lon_deg(utc_hour)
     return geo.wrap_lon(lon)
 end
 
--- Recompute cache (polyline + sun/moon points) at 1Hz only —
+-- Recompute cache (polyline + sun/moon points) at 1Hz of ttymap.now() —
 -- the terminator drifts at 15° / hour ≈ 0.0042°/second, well
 -- below the 1° polyline resolution. Recomputing every frame
 -- would burn 21k sin/cos calls per second and produce visually
--- identical output. We still re-emit the cached overlays from
--- every on_tick, so panning / zooming sees the line right away.
+-- identical output. A world clock that is set or runs fast still
+-- moves the line within a second. We still re-emit the cached
+-- overlays from every on_tick, so panning / zooming sees the line
+-- right away.
 local cache = {
     last_ts = -1,
     coords  = nil,
@@ -55,7 +57,7 @@ local cache = {
 }
 
 local function recompute()
-    local now = os.date("!*t")  -- UTC
+    local now = os.date("!*t", math.floor(ttymap.clock()))  -- UTC
     local utc_hour = now.hour + now.min / 60 + now.sec / 3600
 
     local delta = solar_declination_rad(now.yday)
@@ -92,7 +94,7 @@ local function recompute()
 end
 
 local function on_tick(frame)
-    local now_ts = os.time()
+    local now_ts = math.floor(ttymap.now())
     if now_ts ~= cache.last_ts then
         cache.last_ts = now_ts
         recompute()
