@@ -4,7 +4,8 @@ The line between day and night for [ttymap](https://github.com/Kohei-Wada/ttymap
 with ☀ where the sun is overhead and ☾ at the opposite point.
 
 Open the palette with `:` and run **Toggle terminator**. It is off until
-you do. The line follows the sun as the minutes pass.
+you do. The line follows the sun as the minutes pass, and the world's clock
+when a plugin sets it.
 
 ![The terminator over the Atlantic](assets/terminator.png)
 
@@ -12,7 +13,7 @@ you do. The line follows the sun as the minutes pass.
 
 ttymap fetches this plugin by default, at the tag it names, so there is
 nothing to do; ttymap 0.13.0 and earlier ship their own copy. It needs
-ttymap 0.10.0 or later (`ttymap-version`).
+ttymap 0.16.0 or later (`ttymap-version`).
 
 To turn it off, declare it disabled in your `init.lua`:
 
