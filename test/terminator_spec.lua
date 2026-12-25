@@ -5,9 +5,7 @@ local function look_at(lon, lat)
     t.step(2)
 end
 
-local function toggle()
-    t.keys(":", "Toggle terminator", "Enter")
-end
+local function toggle() t.keys(":", "Toggle terminator", "Enter") end
 
 describe("terminator", function()
     it("is off until toggled", function()

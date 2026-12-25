@@ -30,9 +30,7 @@ local geo = require("ttymap.geo")
 
 local handle = nil
 
-local function solar_declination_rad(yday)
-    return math.rad(23.45) * math.sin(math.rad(360 / 365 * (284 + yday)))
-end
+local function solar_declination_rad(yday) return math.rad(23.45) * math.sin(math.rad(360 / 365 * (284 + yday))) end
 
 -- Subsolar longitude in degrees. UTC noon → 0°, each hour westward
 -- by 15°, wrapped into [-180, 180).
@@ -51,13 +49,13 @@ end
 -- right away.
 local cache = {
     last_ts = -1,
-    coords  = nil,
-    sun     = nil,
-    moon    = nil,
+    coords = nil,
+    sun = nil,
+    moon = nil,
 }
 
 local function recompute()
-    local now = os.date("!*t", math.floor(ttymap.clock()))  -- UTC
+    local now = os.date("!*t", math.floor(ttymap.clock())) -- UTC
     local utc_hour = now.hour + now.min / 60 + now.sec / 3600
 
     local delta = solar_declination_rad(now.yday)
@@ -69,9 +67,7 @@ local function recompute()
     -- visually close to the true two-meridian shape and avoids
     -- division-by-zero.
     local tan_delta = math.tan(delta)
-    if math.abs(tan_delta) < 0.001 then
-        tan_delta = (tan_delta >= 0) and 0.001 or -0.001
-    end
+    if math.abs(tan_delta) < 0.001 then tan_delta = (tan_delta >= 0) and 0.001 or -0.001 end
 
     local coords = {}
     for lon = -180, 180, 1 do
@@ -89,8 +85,8 @@ local function recompute()
     local lon_anti = ((lon_sub + 180 + 540) % 360) - 180
 
     cache.coords = coords
-    cache.sun    = { lon_sub, lat_sub }
-    cache.moon   = { lon_anti, -lat_sub }
+    cache.sun = { lon_sub, lat_sub }
+    cache.moon = { lon_anti, -lat_sub }
 end
 
 local function on_tick(frame)
@@ -101,7 +97,7 @@ local function on_tick(frame)
     end
 
     frame:polyline(cache.coords, "muted")
-    frame:point(cache.sun[1],  cache.sun[2],  "☀", "accent_alt")
+    frame:point(cache.sun[1], cache.sun[2], "☀", "accent_alt")
     frame:point(cache.moon[1], cache.moon[2], "☾", "muted")
 end
 
@@ -115,6 +111,6 @@ local function toggle()
 end
 
 ttymap.register_palette_command({
-    label  = "Toggle terminator",
+    label = "Toggle terminator",
     invoke = toggle,
 })
