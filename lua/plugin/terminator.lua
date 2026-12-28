@@ -111,6 +111,7 @@ local function toggle()
 end
 
 ttymap.register_palette_command({
+    id = "terminator",
     label = "Toggle terminator",
     invoke = toggle,
 })

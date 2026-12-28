@@ -59,4 +59,12 @@ describe("terminator", function()
         t.step()
         assert(not t.screen():find("☀", 1, true))
     end)
+
+    it("toggles on the key ttymap.keymap.set binds to terminator", function()
+        ttymap.keymap.set("terminator", "Y")
+        require "plugin.terminator"
+        t.keys("Y")
+        look_at(0, -23)
+        assert(t.screen():find("☀", 1, true))
+    end)
 end)
