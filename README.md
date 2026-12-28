@@ -7,6 +7,13 @@ Open the palette with `:` and run **Toggle terminator**. It is off until
 you do. The line follows the sun as the minutes pass, and the world's clock
 when a plugin sets it.
 
+It has no key of its own. To toggle it with one, bind a key to its id,
+`terminator`, in your `init.lua`:
+
+```lua
+ttymap.keymap.set("terminator", "t")
+```
+
 ![The terminator over the Atlantic](assets/terminator.png)
 
 ## Install
